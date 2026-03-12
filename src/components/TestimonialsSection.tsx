@@ -18,7 +18,7 @@ const testimonials = [
   {
     name: "মোঃ আব্দুল মালেক",
     role: "Local Businessman",
-    content: "রানিগড়ের সবচাইতে ভালো ডিজিটাল সার্ভিস সেন্টার। তাদের আইনি পরামর্শ ও দলিল লিখন খুবই নিখুঁত এবং দ্রুত।",
+    content: "রানীরবন্দরের সবচাইতে ভালো ডিজিটাল সার্ভিস সেন্টার। তাদের আইনি পরামর্শ ও দলিল লিখন খুবই নিখুঁত এবং দ্রুত।",
     avatar: PlaceHolderImages.find(img => img.id === 'user1')?.imageUrl,
     rating: 5
   },

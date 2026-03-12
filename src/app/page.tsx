@@ -34,7 +34,7 @@ export default function Home() {
             <div className="max-w-4xl mx-auto text-center">
               <h2 className="text-2xl md:text-5xl font-bold mb-6 leading-tight">Your One-Stop Shop for <br className="hidden sm:block" /> <span className="text-accent">IT Excellence</span></h2>
               <p className="text-base md:text-xl text-muted-foreground leading-relaxed px-2">
-                জননী কম্পিউটার হাব & আইটি সলিউশন রানিগড়-এর অন্যতম প্রধান ডিজিটাল সার্ভিস প্রোভাইডার। 
+                জননী কম্পিউটার হাব & আইটি সলিউশন রানীরবন্দর-এর অন্যতম প্রধান ডিজিটাল সার্ভিস প্রোভাইডার। 
                 আমরা বিশ্বাস করি প্রযুক্তি সবার কাছে সহজলভ্য হওয়া উচিত। আমাদের সুদক্ষ টিম আপনার প্রতিটি ডিজিটাল ও আইনি 
                 প্রয়োজনে সর্বদা প্রস্তুত।
               </p>
