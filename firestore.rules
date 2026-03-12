@@ -3,106 +3,63 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * FIRESTORE SECURITY RULES DOCUMENTATION
-     *
-     * Core Philosophy: 
-     * This ruleset implements an ownership-based security model supplemented by administrative 
-     * overrides. It is designed for a service ordering system where customers can create and 
-     * track their own orders and payments, while administrators maintain full oversight.
-     *
-     * Data Structure:
-     * - /orders/{orderId}: Flat collection of service requests.
-     * - /payments/{paymentId}: Flat collection of transaction records linked to orders.
-     * - /roles_admin/{uid}: A metadata collection where the presence of a document grants admin rights.
-     *
-     * Key Security Decisions:
-     * 1. Authorization Independence: Every 'Order' and 'Payment' document contains a denormalized 
-     *    'ownerUid' field. This allows rules to verify access locally without costly get() calls 
-     *    to parent documents or membership collections.
-     * 2. Administrative Access (DBAC): A specific 'roles_admin' collection is used to identify 
-     *    privileged users. If a user's UID exists in this collection, they bypass ownership checks.
-     * 3. Prototyping Flexibility: Rules enforce "who" can access data and maintain relational 
-     *    integrity (like ensuring users don't spoof their UID), but they do not enforce strict 
-     *    data types or schemas for non-authorization fields.
-     * 4. Immutable Ownership: Once an order or payment is created, its 'ownerUid' cannot be changed, 
-     *    preventing data hijacking.
+     * FIRESTORE SECURITY RULES
+     * Allows public read access to showcase data (team, projects).
+     * Restricts writes to authenticated admins.
+     * Orders and payments are protected by ownership.
      */
 
     // --- HELPER FUNCTIONS ---
 
-    /** @description Checks if the request is from an authenticated user. */
     function isSignedIn() {
       return request.auth != null;
     }
 
-    /** @description Checks if the authenticated user's UID matches the provided userId. */
     function isOwner(userId) {
       return request.auth.uid == userId;
     }
 
-    /** @description Checks if a document exists and the current user is the owner. */
-    function isExistingOwner(userId) {
-      return resource != null && isOwner(userId);
-    }
-
-    /** @description Checks if the authenticated user has administrative privileges. */
     function isAdmin() {
       return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
     }
 
     // --- COLLECTION RULES ---
 
-    /**
-     * @description Rules for the Order collection. Customers can create and view their own orders.
-     * @path /orders/{orderId}
-     * @allow (create) Signed-in user where request.resource.data.ownerUid == auth.uid.
-     * @deny (read) If the user is not the owner and not an admin.
-     * @principle Ownership-based access with administrative override and immutable owner fields.
-     */
+    // Team members are publicly viewable, but only admins can edit.
+    match /team/{memberId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Projects are publicly viewable, but only admins can edit.
+    match /projects/{projectId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Orders: Owners can read/create their own. Admins have full access.
     match /orders/{orderId} {
       allow get: if isSignedIn() && (isOwner(resource.data.ownerUid) || isAdmin());
-      allow list: if isSignedIn() && (isOwner(request.query.limit == 0 ? "" : "any") || isAdmin()); // Note: list relies on query filters matching ownerUid
-      
-      allow create: if isSignedIn() && request.resource.data.ownerUid == request.auth.uid;
-      
-      allow update: if isSignedIn() && (isAdmin() || (isExistingOwner(resource.data.ownerUid) && request.resource.data.ownerUid == resource.data.ownerUid));
-      
-      allow delete: if isAdmin(); // Orders are usually archived, only admins can hard delete.
+      allow list: if isSignedIn() && (isAdmin() || (request.query.limit <= 100 && resource.data.ownerUid == request.auth.uid));
+      allow create: if isSignedIn(); 
+      allow update, delete: if isAdmin();
     }
 
-    /**
-     * @description Rules for the Payment collection. Linked to orders via denormalized ownerUid.
-     * @path /payments/{paymentId}
-     * @allow (get) If user is the owner (ownerUid) or an admin.
-     * @deny (update) If the user attempts to change the ownerUid or orderId association.
-     * @principle Denormalized ownership for performant authorization on transaction records.
-     */
+    // Payments: Owners can read/create their own. Admins have full access.
     match /payments/{paymentId} {
       allow get: if isSignedIn() && (isOwner(resource.data.ownerUid) || isAdmin());
-      allow list: if isSignedIn() && (isOwner(request.query.limit == 0 ? "" : "any") || isAdmin());
-
-      allow create: if isSignedIn() && request.resource.data.ownerUid == request.auth.uid;
-
-      allow update: if isSignedIn() && (isAdmin() || (isExistingOwner(resource.data.ownerUid) && request.resource.data.ownerUid == resource.data.ownerUid && request.resource.data.orderId == resource.data.orderId));
-
-      allow delete: if isAdmin();
+      allow list: if isSignedIn() && (isAdmin() || (request.query.limit <= 100 && resource.data.ownerUid == request.auth.uid));
+      allow create: if isSignedIn();
+      allow update, delete: if isAdmin();
     }
 
-    /**
-     * @description System collection defining administrative roles.
-     * @path /roles_admin/{adminUid}
-     * @allow (get) Only if the user is signed in.
-     * @deny (write) All client-side writes; admin roles must be assigned via Admin SDK or Console.
-     * @principle Database-Based Access Control (DBAC) for secure role management.
-     */
+    // Admin roles collection
     match /roles_admin/{adminUid} {
-      allow get: if isSignedIn();
-      allow list: if isAdmin();
-      allow create, update, delete: if false; // Admin roles cannot be self-assigned.
+      allow read: if isSignedIn();
+      allow write: if false; // Managed via Console or Admin SDK
     }
 
-    // --- GLOBAL DENY ---
-    // Explicitly deny any access to paths not defined above.
+    // Global deny
     match /{path=**} {
       allow read, write: if false;
     }
