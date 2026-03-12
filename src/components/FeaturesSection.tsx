@@ -39,7 +39,7 @@ export function FeaturesSection() {
   return (
     <section className="py-16 md:py-24 bg-background relative overflow-hidden">
       <div className="container mx-auto px-4">
-        {/* New Header Section from Screenshot */}
+        {/* Updated Header Section with Two Colors */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -47,8 +47,8 @@ export function FeaturesSection() {
           viewport={{ once: true }}
           className="text-center mb-16 md:mb-20"
         >
-          <h2 className="text-4xl md:text-6xl font-black italic mb-6 tracking-tight text-white">
-            Why We Are The Best?
+          <h2 className="text-4xl md:text-6xl font-black italic mb-6 tracking-tight text-white uppercase">
+            Why We Are <span className="text-accent">The Best?</span>
           </h2>
           <p className="text-muted-foreground text-base md:text-xl max-w-3xl mx-auto font-medium leading-relaxed">
             We don't just build websites; we build experiences that drive growth and engagement.
