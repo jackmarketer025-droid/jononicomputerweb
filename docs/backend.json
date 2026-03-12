@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "Order": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Order",
+      "type": "object",
+      "description": "Represents a customer's order for a specific service package.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Order entity."
+        },
+        "packageName": {
+          "type": "string",
+          "description": "The name of the service package ordered by the customer (e.g., 'Gold Package')."
+        },
+        "customerName": {
+          "type": "string",
+          "description": "The full name of the customer placing the order."
+        },
+        "customerPhone": {
+          "type": "string",
+          "description": "The contact phone number of the customer."
+        },
+        "facebookPageLink": {
+          "type": "string",
+          "description": "The URL link to the customer's Facebook page, if provided.",
+          "format": "uri"
+        },
+        "businessDetails": {
+          "type": "string",
+          "description": "Detailed description of the customer's business or specific requirements for the service."
+        },
+        "orderDateTime": {
+          "type": "string",
+          "description": "The date and time when the order was placed.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the order (e.g., 'Pending Payment', 'Payment Successful', 'Processing', 'Completed', 'Cancelled')."
+        },
+        "paymentId": {
+          "type": "string",
+          "description": "Reference to the associated Payment entity. (Relationship: Order 1:1 Payment)"
+        }
+      },
+      "required": [
+        "id",
+        "packageName",
+        "customerName",
+        "customerPhone",
+        "businessDetails",
+        "orderDateTime",
+        "status"
+      ]
+    },
+    "Payment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Payment",
+      "type": "object",
+      "description": "Represents a payment transaction made by a customer for an order.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Payment entity."
+        },
+        "orderId": {
+          "type": "string",
+          "description": "Reference to the Order entity this payment is associated with. (Relationship: Payment 1:1 Order)"
+        },
+        "method": {
+          "type": "string",
+          "description": "The payment method used by the customer (e.g., 'bKash', 'Nagad')."
+        },
+        "transactionId": {
+          "type": "string",
+          "description": "The unique transaction identifier provided by the payment gateway (e.g., bKash or Nagad transaction ID)."
+        },
+        "amount": {
+          "type": "number",
+          "description": "The monetary amount of the payment."
+        },
+        "currency": {
+          "type": "string",
+          "description": "The currency in which the payment was made (e.g., 'BDT')."
+        },
+        "paymentDateTime": {
+          "type": "string",
+          "description": "The date and time when the payment was successfully processed.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the payment transaction (e.g., 'Successful', 'Failed', 'Pending', 'Refunded')."
+        }
+      },
+      "required": [
+        "id",
+        "orderId",
+        "method",
+        "transactionId",
+        "amount",
+        "currency",
+        "paymentDateTime",
+        "status"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/orders/{orderId}",
+        "definition": {
+          "entityName": "Order",
+          "schema": {
+            "$ref": "#/backend/entities/Order"
+          },
+          "description": "Top-level collection for all customer orders. Each document includes a denormalized 'ownerUid' field, representing the authenticated user who placed the order, for direct authorization by the customer and for administrative access.",
+          "params": [
+            {
+              "name": "orderId",
+              "description": "The unique identifier for a specific order."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/payments/{paymentId}",
+        "definition": {
+          "entityName": "Payment",
+          "schema": {
+            "$ref": "#/backend/entities/Payment"
+          },
+          "description": "Top-level collection for all payment transactions. Each document includes a denormalized 'ownerUid' (copied from the associated Order) for direct authorization by the customer and for administrative access. Also contains 'orderId' for linking to the related order.",
+          "params": [
+            {
+              "name": "paymentId",
+              "description": "The unique identifier for a specific payment transaction."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to be secure, scalable, and debuggable by adhering strictly to the core design principles and strategy mandates. We will use top-level collections for 'orders' and 'payments' with denormalized ownership information to achieve Authorization Independence.\n\n**Authorization Independence via Denormalization:**\nBoth the 'Order' and 'Payment' entities will explicitly include an `ownerUid` field. This `ownerUid` will store the `uid` of the authenticated customer who initiated the order or payment. This is a critical denormalization strategy that eliminates the need for `get()` calls in security rules to check ownership or parent document attributes. For instance, to check if a user can access a specific `orderId`, rules can directly compare `request.auth.uid` with `resource.data.ownerUid`. Similarly, for a 'Payment' document, its `ownerUid` field will be a copy of the associated 'Order's `ownerUid`, allowing payment authorization to be checked directly without querying the parent 'Order' document.\n\n**QAPs (Rules are not Filters) and Structural Segregation:**\n1.  **`/orders/{orderId}`:** This top-level collection stores all customer orders. All documents in this collection share a homogeneous security posture: they are either owned by a specific customer (`ownerUid`) or accessible by an administrative user. Customers can retrieve their own orders by querying this collection with a `where('ownerUid', '==', request.auth.uid)` clause. Security rules will validate this query filter to ensure users only access their data. Administrators, identified by their presence in a dedicated `/roles_admin/{adminUid}` collection (for DBAC), can list all orders without an `ownerUid` filter, as their administrative privilege allows broad access.\n2.  **`/payments/{paymentId}`:** This top-level collection stores all payment transactions. Similar to 'orders', each payment document includes `ownerUid` (denormalized from its associated order) and `orderId`. This structural segregation ensures that 'Payment' documents have a consistent security model, allowing direct authorization checks based on `ownerUid` and enabling secure `list` operations for customers (filtered by `ownerUid`) and administrators (unfiltered).\n\n**Access Modeling:**\n*   **Private Data:** The `ownerUid` field within `Order` and `Payment` documents serves as the primary mechanism for ownership-based authorization, effectively making the data private to the owner unless administrative access is granted.\n*   **Global Roles (DBAC):** Administrative access will be managed through a dedicated top-level collection, `/roles_admin/{uid}`. The mere existence of a document for a `uid` in this collection signifies administrative privileges, allowing simple `exists()` checks in security rules without relying on custom claims.\n\n**Data Clarity and Predictability:**\n*   A dedicated `status` field in both `Order` and `Payment` entities provides explicit state modeling, preventing ambiguity. \n*   The use of static keys and predefined schemas ensures predictable data structures, simplifying application development and rule writing.\n*   Wildcard parameters like `{orderId}` and `{paymentId}` are descriptive and adhere to strict naming conventions."
+  }
+}
