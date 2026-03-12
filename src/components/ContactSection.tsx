@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { MapPin, Phone, MessageCircle, Clock, Mail } from "lucide-react"
+import { MapPin, Phone, MessageCircle, Clock, Mail, ExternalLink } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export function ContactSection() {
@@ -83,18 +83,37 @@ export function ContactSection() {
           >
             <div className="absolute -inset-4 bg-gradient-to-tr from-primary/10 to-accent/10 blur-2xl -z-10 rounded-3xl" />
             <div className="glass-card p-3 md:p-4 rounded-[2rem] md:rounded-[2.5rem] border-white/10 aspect-square overflow-hidden group">
-              <div className="w-full h-full bg-slate-900 rounded-[1.5rem] md:rounded-[1.8rem] flex items-center justify-center relative overflow-hidden">
-                <div className="absolute inset-0 bg-grid-pattern opacity-20" />
-                <div className="relative text-center p-6 md:p-8">
-                  <MapPin className="w-12 h-12 md:w-16 md:h-16 text-accent/20 mx-auto mb-4 group-hover:scale-110 transition-transform duration-500" />
-                  <p className="text-white/20 font-bold uppercase tracking-widest text-xs md:text-sm">Ranirbandar, Dinajpur</p>
-                  <div className="mt-4 p-3 md:p-4 rounded-xl md:rounded-2xl bg-white/5 border border-white/10 text-[10px] md:text-xs text-muted-foreground">
-                    Visit us for premium digital solutions <br className="hidden sm:block" /> and professional legal assistance.
-                  </div>
+              <div className="w-full h-full bg-slate-950 rounded-[1.5rem] md:rounded-[1.8rem] relative overflow-hidden">
+                {/* Google Maps Embed */}
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3594.130095873917!2d88.85502755!3d25.73318995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39fcc053748259d7%3A0x6b53982f6e91f16d!2sRanirbandar!5e0!3m2!1sen!2sbd!4v1740234145638!5m2!1sen!2sbd"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0, filter: 'grayscale(1) invert(0.9) opacity(0.6)' }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="hover:filter-none hover:opacity-100 transition-all duration-700"
+                />
+                
+                {/* Visual Accent Overlays */}
+                <div className="absolute top-4 right-4 z-10">
+                   <a 
+                     href="https://maps.app.goo.gl/Ranirbandar" 
+                     target="_blank" 
+                     className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/20 border border-accent/30 text-[10px] font-bold text-accent backdrop-blur-md hover:bg-accent hover:text-accent-foreground transition-all"
+                   >
+                      OPEN IN GOOGLE MAPS
+                      <ExternalLink className="w-3 h-3" />
+                   </a>
                 </div>
                 
-                {/* Visual Glow */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-accent/20 blur-[60px] rounded-full" />
+                <div className="absolute bottom-4 left-4 z-10 pointer-events-none">
+                  <div className="bg-slate-900/80 backdrop-blur-sm p-3 rounded-xl border border-white/5">
+                    <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest mb-1">Headquarters</p>
+                    <p className="text-xs font-bold text-accent">Ranirbandar, Dinajpur</p>
+                  </div>
+                </div>
               </div>
             </div>
           </motion.div>
