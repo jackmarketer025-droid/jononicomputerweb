@@ -7,6 +7,7 @@ import { WorkShowcase } from "@/components/WorkShowcase"
 import { ContactSection } from "@/components/ContactSection"
 import { Footer } from "@/components/Footer"
 import { TestimonialsSection } from "@/components/TestimonialsSection"
+import { TeamSection } from "@/components/TeamSection"
 
 export default function Home() {
   return (
@@ -69,6 +70,7 @@ export default function Home() {
           <div className="absolute bottom-0 right-0 w-64 md:w-96 h-64 md:h-96 bg-accent/10 blur-[80px] md:blur-[120px] rounded-full translate-x-1/3" />
         </section>
 
+        <TeamSection />
         <ContactSection />
       </main>
 

@@ -1,3 +1,4 @@
+
 "use client"
 
 import { motion } from "framer-motion"
@@ -11,7 +12,8 @@ import {
   Palette,
   ClipboardList,
   FileCheck,
-  Plane
+  Plane,
+  PartyPopper
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 
@@ -37,6 +39,14 @@ const services = [
     description: "Creative visual concepts that bring your brand's identity to life.",
     icon: <Palette className="w-6 h-6 md:w-8 md:h-8 text-white" />,
     items: ["Logo Design", "Brand Identity", "Marketing Materials", "Vector Art"],
+    featured: false,
+    className: "md:col-span-1 md:row-span-1",
+  },
+  {
+    category: "Invitation & Event Cards",
+    description: "Custom designed invitation cards for all your special occasions and traditional events.",
+    icon: <PartyPopper className="w-6 h-6 md:w-8 md:h-8 text-accent" />,
+    items: ["Wedding Cards (বিবাহ)", "Halkhata Cards (হালখাতা)", "Aqiqah & Circumcision", "Birthday & Annaprashan"],
     featured: false,
     className: "md:col-span-1 md:row-span-1",
   },
