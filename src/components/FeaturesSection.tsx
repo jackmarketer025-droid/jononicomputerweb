@@ -39,7 +39,7 @@ export function FeaturesSection() {
   return (
     <section className="py-16 md:py-24 bg-background relative overflow-hidden">
       <div className="container mx-auto px-4">
-        {/* Updated Header Section with Two Colors */}
+        {/* Header Section */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -62,22 +62,36 @@ export function FeaturesSection() {
               key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ 
+                scale: 1.05, 
+                y: -10,
+                transition: { duration: 0.3, ease: "easeOut" }
+              }}
+              whileTap={{ scale: 0.95 }}
               transition={{ duration: 0.5, delay: feature.delay }}
               viewport={{ once: true }}
-              className="group p-8 rounded-[2rem] bg-[#1a233a]/80 border border-white/5 hover:border-accent/30 transition-all duration-500 hover:-translate-y-2"
+              className="group p-8 rounded-[2.5rem] bg-[#1a233a]/80 border border-white/5 hover:border-accent/40 transition-colors duration-500 relative cursor-pointer shadow-xl hover:shadow-accent/10"
             >
-              <div className="mb-6 inline-flex p-3 rounded-2xl bg-white/5 group-hover:bg-accent/10 transition-colors">
-                {feature.icon}
+              {/* Inner Glow Background */}
+              <div className="absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-accent/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              
+              <div className="relative z-10">
+                <div className="mb-8 inline-flex p-4 rounded-2xl bg-white/5 group-hover:bg-accent/20 group-hover:scale-110 transition-all duration-500 shadow-inner">
+                  {feature.icon}
+                </div>
+                <h3 className="text-2xl md:text-3xl font-bold mb-3 text-primary tracking-tight">
+                  {feature.title}
+                </h3>
+                <h4 className="text-base font-semibold mb-5 text-accent/90 font-body">
+                  {feature.titleBn}
+                </h4>
+                <p className="text-muted-foreground/80 text-sm md:text-base leading-relaxed font-medium">
+                  {feature.description}
+                </p>
               </div>
-              <h3 className="text-xl md:text-2xl font-bold mb-2 text-primary">
-                {feature.title}
-              </h3>
-              <h4 className="text-sm font-medium mb-4 text-accent/80 font-body">
-                {feature.titleBn}
-              </h4>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                {feature.description}
-              </p>
+
+              {/* Bottom Decorative Line */}
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-1 bg-accent group-hover:w-1/2 transition-all duration-500 rounded-full" />
             </motion.div>
           ))}
         </div>
