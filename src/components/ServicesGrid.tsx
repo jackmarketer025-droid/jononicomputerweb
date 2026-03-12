@@ -1,4 +1,3 @@
-
 "use client"
 
 import { motion } from "framer-motion"
@@ -12,8 +11,7 @@ import {
   Palette,
   ClipboardList,
   FileCheck,
-  Plane,
-  Globe
+  Plane
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 
@@ -92,11 +90,40 @@ const services = [
   },
 ]
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+}
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      type: "spring",
+      stiffness: 100,
+      damping: 12,
+    },
+  },
+}
+
 export function ServicesGrid() {
   return (
     <section id="services" className="py-16 md:py-24 bg-background relative">
       <div className="container mx-auto px-4">
-        <div className="mb-12 md:mb-16 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="mb-12 md:mb-16 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-6"
+        >
           <div className="max-w-2xl">
             <h2 className="text-3xl md:text-5xl font-headline font-bold mb-4">
               Comprehensive <span className="text-accent">Services</span> <br className="hidden md:block" />
@@ -111,32 +138,45 @@ export function ServicesGrid() {
               View all services <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-          {services.map((service, index) => (
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"
+        >
+          {services.map((service) => (
             <motion.div
               key={service.category}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className={`group glass-card p-6 md:p-8 rounded-[2rem] md:rounded-3xl relative overflow-hidden flex flex-col justify-between ${service.className}`}
+              variants={itemVariants}
+              whileHover={{ 
+                y: -10,
+                scale: 1.02,
+                transition: { type: "spring", stiffness: 400, damping: 10 }
+              }}
+              className={`group glass-card p-6 md:p-8 rounded-[2rem] md:rounded-3xl relative overflow-hidden flex flex-col justify-between cursor-pointer ${service.className}`}
             >
-              {/* Hover Glow Effect */}
-              <div className="absolute -inset-1 bg-gradient-to-r from-accent/0 via-accent/5 to-accent/0 opacity-0 group-hover:opacity-100 transition-opacity blur-xl -z-10" />
+              {/* Animated Glow Overlay */}
+              <div className="absolute -inset-1 bg-gradient-to-r from-accent/0 via-accent/10 to-accent/0 opacity-0 group-hover:opacity-100 transition-opacity blur-xl -z-10" />
 
               <div>
                 <div className="flex items-center justify-between mb-4 md:mb-6">
-                  <div className="p-2.5 md:p-3 rounded-xl md:rounded-2xl bg-white/5 border border-white/10 group-hover:border-accent/30 transition-colors">
+                  <motion.div 
+                    whileHover={{ rotate: 15, scale: 1.1 }}
+                    className="p-2.5 md:p-3 rounded-xl md:rounded-2xl bg-white/5 border border-white/10 group-hover:border-accent/30 transition-colors"
+                  >
                     {service.icon}
-                  </div>
+                  </motion.div>
                   {service.featured && (
-                    <Badge className="bg-accent text-accent-foreground font-bold px-3 py-1">Featured</Badge>
+                    <Badge className="bg-accent text-accent-foreground font-bold px-3 py-1 animate-pulse">Featured</Badge>
                   )}
                 </div>
 
-                <h3 className="text-xl md:text-2xl font-bold mb-2 md:mb-3">{service.category}</h3>
+                <h3 className="text-xl md:text-2xl font-bold mb-2 md:mb-3 group-hover:text-accent transition-colors">
+                  {service.category}
+                </h3>
                 <p className="text-sm md:text-muted-foreground mb-4 md:mb-6 leading-relaxed">
                   {service.description}
                 </p>
@@ -144,19 +184,23 @@ export function ServicesGrid() {
 
               <ul className="grid grid-cols-1 gap-2 md:gap-3 mt-auto">
                 {service.items.map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-xs md:text-sm font-medium">
+                  <motion.li 
+                    key={item} 
+                    whileHover={{ x: 5 }}
+                    className="flex items-center gap-3 text-xs md:text-sm font-medium"
+                  >
                     <div className="shrink-0 w-1.5 h-1.5 rounded-full bg-accent" />
-                    <span className="truncate">{item}</span>
-                  </li>
+                    <span className="truncate group-hover:text-white transition-colors">{item}</span>
+                  </motion.li>
                 ))}
               </ul>
 
-              <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity hidden md:block">
-                <ArrowUpRight className="h-6 w-6 text-accent/50" />
+              <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0 hidden md:block">
+                <ArrowUpRight className="h-6 w-6 text-accent" />
               </div>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   )
