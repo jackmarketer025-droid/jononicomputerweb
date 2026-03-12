@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user1",
+      "description": "Customer Avatar 1",
+      "imageUrl": "https://picsum.photos/seed/customer1/100/100",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user2",
+      "description": "Customer Avatar 2",
+      "imageUrl": "https://picsum.photos/seed/customer2/100/100",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user3",
+      "description": "Customer Avatar 3",
+      "imageUrl": "https://picsum.photos/seed/customer3/100/100",
+      "imageHint": "person portrait"
+    }
+  ]
 }

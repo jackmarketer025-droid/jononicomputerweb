@@ -1,9 +1,11 @@
+
 import { Navbar } from "@/components/Navbar"
 import { Hero } from "@/components/Hero"
 import { FeaturesSection } from "@/components/FeaturesSection"
 import { ServicesGrid } from "@/components/ServicesGrid"
 import { ContactSection } from "@/components/ContactSection"
 import { Footer } from "@/components/Footer"
+import { TestimonialsSection } from "@/components/TestimonialsSection"
 
 export default function Home() {
   return (
@@ -17,13 +19,13 @@ export default function Home() {
       <main>
         <Hero />
         
-        {/* Features Section - Added as per request */}
+        {/* Features Section */}
         <FeaturesSection />
 
         <ServicesGrid />
         
-        {/* About/Business Identity Section Overlay */}
-        <section id="about" className="py-16 md:py-24 bg-background relative overflow-hidden">
+        {/* About & Testimonials Section */}
+        <section id="about" className="py-16 md:py-24 bg-background relative overflow-hidden border-t border-white/5">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
               <h2 className="text-2xl md:text-5xl font-bold mb-6 leading-tight">Your One-Stop Shop for <br className="hidden sm:block" /> <span className="text-accent">IT Excellence</span></h2>
@@ -33,25 +35,29 @@ export default function Home() {
                 প্রয়োজনে সর্বদা প্রস্তুত।
               </p>
               
+              {/* Statistics Grid */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 mt-12 md:mt-16">
-                <div>
+                <div className="p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-accent/20 transition-all">
                   <div className="text-3xl md:text-4xl font-bold text-accent mb-1 md:mb-2">5+</div>
                   <div className="text-[10px] md:text-sm text-muted-foreground uppercase tracking-widest font-semibold">Years Exp.</div>
                 </div>
-                <div>
+                <div className="p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-accent/20 transition-all">
                   <div className="text-3xl md:text-4xl font-bold text-accent mb-1 md:mb-2">2k+</div>
                   <div className="text-[10px] md:text-sm text-muted-foreground uppercase tracking-widest font-semibold">Clients</div>
                 </div>
-                <div>
+                <div className="p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-accent/20 transition-all">
                   <div className="text-3xl md:text-4xl font-bold text-accent mb-1 md:mb-2">100%</div>
                   <div className="text-[10px] md:text-sm text-muted-foreground uppercase tracking-widest font-semibold">Support</div>
                 </div>
-                <div>
+                <div className="p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-accent/20 transition-all">
                   <div className="text-3xl md:text-4xl font-bold text-accent mb-1 md:mb-2">24/7</div>
                   <div className="text-[10px] md:text-sm text-muted-foreground uppercase tracking-widest font-semibold">Availability</div>
                 </div>
               </div>
             </div>
+
+            {/* Customer Reviews Section */}
+            <TestimonialsSection />
           </div>
           
           {/* Visual Elements */}
