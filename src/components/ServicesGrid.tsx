@@ -1,3 +1,4 @@
+
 "use client"
 
 import { motion } from "framer-motion"
@@ -8,7 +9,8 @@ import {
   Scale, 
   ArrowUpRight,
   TrendingUp,
-  Palette
+  Palette,
+  ClipboardList
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 
@@ -38,10 +40,18 @@ const services = [
     className: "md:col-span-1 md:row-span-1",
   },
   {
+    category: "Online Admission & Form Fill-up",
+    description: "Professional assistance for university, college, and government job applications.",
+    icon: <ClipboardList className="w-6 h-6 md:w-8 md:h-8 text-accent" />,
+    items: ["University Admission", "College Form Fill-up", "Job Applications", "Admission Results"],
+    featured: false,
+    className: "md:col-span-1 md:row-span-1",
+  },
+  {
     category: "Legal & Educational Hub",
     description: "Professional legal composing and educational assistance services.",
     icon: <Scale className="w-6 h-6 md:w-8 md:h-8 text-primary" />,
-    items: ["Land Deeds", "Legal Composing", "Bengali/English Typing", "Online Applications"],
+    items: ["Land Deeds", "Legal Composing", "Bengali/English Typing", "Document Drafts"],
     featured: false,
     className: "md:col-span-1 md:row-span-1",
   },
