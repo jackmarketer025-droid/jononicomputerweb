@@ -3,6 +3,7 @@ import { Navbar } from "@/components/Navbar"
 import { Hero } from "@/components/Hero"
 import { FeaturesSection } from "@/components/FeaturesSection"
 import { ServicesGrid } from "@/components/ServicesGrid"
+import { WorkShowcase } from "@/components/WorkShowcase"
 import { ContactSection } from "@/components/ContactSection"
 import { Footer } from "@/components/Footer"
 import { TestimonialsSection } from "@/components/TestimonialsSection"
@@ -21,6 +22,9 @@ export default function Home() {
         
         {/* Features Section */}
         <FeaturesSection />
+
+        {/* Portfolio / Work Showcase Section */}
+        <WorkShowcase />
 
         <ServicesGrid />
         

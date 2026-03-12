@@ -17,6 +17,42 @@
       "description": "Customer Avatar 3",
       "imageUrl": "https://picsum.photos/seed/customer3/100/100",
       "imageHint": "person portrait"
+    },
+    {
+      "id": "work1",
+      "description": "Modern interior web design",
+      "imageUrl": "https://picsum.photos/seed/work1/600/400",
+      "imageHint": "modern interior"
+    },
+    {
+      "id": "work2",
+      "description": "Digital marketing analytics",
+      "imageUrl": "https://picsum.photos/seed/work2/600/400",
+      "imageHint": "marketing data"
+    },
+    {
+      "id": "work3",
+      "description": "Mobile app interface",
+      "imageUrl": "https://picsum.photos/seed/work3/600/400",
+      "imageHint": "smartphone screen"
+    },
+    {
+      "id": "work4",
+      "description": "Branding and logo design",
+      "imageUrl": "https://picsum.photos/seed/work4/600/400",
+      "imageHint": "brand identity"
+    },
+    {
+      "id": "work5",
+      "description": "E-commerce platform",
+      "imageUrl": "https://picsum.photos/seed/work5/600/400",
+      "imageHint": "online shop"
+    },
+    {
+      "id": "work6",
+      "description": "Legal document composing",
+      "imageUrl": "https://picsum.photos/seed/work6/600/400",
+      "imageHint": "paperwork documents"
     }
   ]
 }
