@@ -1,0 +1,27 @@
+
+{
+  "team": [
+    {
+      "id": 1,
+      "name": "Antor Ray",
+      "title": "OWNER & DEV",
+      "company": "JONONI COMPUTER",
+      "image": "/images/team/antor.jpg"
+    },
+    {
+      "id": 2,
+      "name": "LIMON SHAH",
+      "title": "DEV",
+      "company": "JONONI COMPUTER",
+      "image": "/images/team/limon.jpg"
+    }
+  ],
+  "work_showcase": [
+    { "id": 1, "name": "All" },
+    { "id": 2, "name": "Branding" },
+    { "id": 3, "name": "Web Design" },
+    { "id": 4, "name": "Web Development" },
+    { "id": 5, "name": "Page Setup" },
+    { "id": 6, "name": "Digital Marketing" }
+  ]
+}
