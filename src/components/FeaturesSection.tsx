@@ -64,19 +64,20 @@ export function FeaturesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               whileHover={{ 
                 scale: 1.05, 
-                y: -10,
-                transition: { duration: 0.3, ease: "easeOut" }
+                y: -15,
+                rotate: 3,
+                transition: { type: "spring", stiffness: 300, damping: 20 }
               }}
-              whileTap={{ scale: 0.95 }}
+              whileTap={{ scale: 0.95, rotate: -2 }}
               transition={{ duration: 0.5, delay: feature.delay }}
               viewport={{ once: true }}
-              className="group p-8 rounded-[2.5rem] bg-[#1a233a]/80 border border-white/5 hover:border-accent/40 transition-colors duration-500 relative cursor-pointer shadow-xl hover:shadow-accent/10"
+              className="group p-8 rounded-[2.5rem] bg-[#1a233a]/80 border border-white/5 hover:border-accent/40 transition-colors duration-500 relative cursor-pointer shadow-xl hover:shadow-accent/20"
             >
               {/* Inner Glow Background */}
-              <div className="absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-accent/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-accent/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               
               <div className="relative z-10">
-                <div className="mb-8 inline-flex p-4 rounded-2xl bg-white/5 group-hover:bg-accent/20 group-hover:scale-110 transition-all duration-500 shadow-inner">
+                <div className="mb-8 inline-flex p-4 rounded-2xl bg-white/5 group-hover:bg-accent/20 group-hover:scale-110 group-hover:rotate-12 transition-all duration-500 shadow-inner">
                   {feature.icon}
                 </div>
                 <h3 className="text-2xl md:text-3xl font-bold mb-3 text-primary tracking-tight">
