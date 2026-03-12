@@ -12,7 +12,8 @@ import {
   Palette,
   ClipboardList,
   FileCheck,
-  ShieldCheck
+  Plane,
+  Globe
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 
@@ -58,9 +59,17 @@ const services = [
     className: "md:col-span-1 md:row-span-1",
   },
   {
+    category: "Travel & Visa Solutions",
+    description: "Professional ticketing and visa processing for domestic and international travel.",
+    icon: <Plane className="w-6 h-6 md:w-8 md:h-8 text-white" />,
+    items: ["Air, Train & Bus Tickets", "Indian Medical Appointment", "Hotel Booking", "Asian Visa Processing"],
+    featured: false,
+    className: "md:col-span-1 md:row-span-1",
+  },
+  {
     category: "Legal & Educational Hub",
     description: "Professional legal composing and educational assistance services.",
-    icon: <Scale className="w-6 h-6 md:w-8 md:h-8 text-white" />,
+    icon: <Scale className="w-6 h-6 md:w-8 md:h-8 text-accent/80" />,
     items: ["Land Deeds", "Legal Composing", "Bengali/English Typing", "Document Drafts"],
     featured: false,
     className: "md:col-span-1 md:row-span-1",
@@ -68,7 +77,7 @@ const services = [
   {
     category: "Printing & Govt Services",
     description: "High-quality digital printing and government document processing.",
-    icon: <Printer className="w-6 h-6 md:w-8 md:h-8 text-accent/80" />,
+    icon: <Printer className="w-6 h-6 md:w-8 md:h-8 text-primary/80" />,
     items: ["Digital Printing", "NID/Passport", "E-Return Filing", "Lamination"],
     featured: false,
     className: "md:col-span-1 md:row-span-1",
@@ -76,7 +85,7 @@ const services = [
   {
     category: "Hardware Solutions",
     description: "Reliable computer repair and hardware maintenance.",
-    icon: <Smartphone className="w-6 h-6 md:w-8 md:h-8 text-primary/80" />,
+    icon: <Smartphone className="w-6 h-6 md:w-8 md:h-8 text-white/80" />,
     items: ["PC Repair", "Software Install", "Networking", "Security Setup"],
     featured: false,
     className: "md:col-span-1 md:row-span-1",
@@ -143,7 +152,7 @@ export function ServicesGrid() {
               </ul>
 
               <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity hidden md:block">
-                <ArrowUpRight className="w-6 h-6 text-accent/50" />
+                <ArrowUpRight className="h-6 w-6 text-accent/50" />
               </div>
             </motion.div>
           ))}
