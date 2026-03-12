@@ -1,16 +1,25 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useAuth, initiateAnonymousSignIn } from "@/firebase";
 
 export default function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const router = useRouter();
+  const auth = useAuth();
 
   const handleLogin = () => {
+    // প্রোটোটাইপ হার্ডকোডেড ক্রেডেনশিয়াল চেক
     if (username === "admin" && password === "password") {
       setError("");
+      
+      // ফায়ারবেসে অ্যানোনিমাসলি লগইন করা হচ্ছে যাতে সিকিউরিটি রুলস পারমিশন পায়
+      if (auth) {
+        initiateAnonymousSignIn(auth);
+      }
+      
       router.push("/admin/dashboard");
     } else {
       setError("ভুল ইউজারনেম অথবা পাসওয়ার্ড।");
@@ -21,10 +30,9 @@ export default function LoginPage() {
     <div className="flex items-center justify-center h-screen bg-background">
       <div className="w-full max-w-md p-8 space-y-6 rounded-lg shadow-md bg-card">
         <h1 className="text-2xl font-bold text-center text-foreground">এডমিন লগইন</h1>
-        <div className="text-center text-muted-foreground">
-          <p>অনুগ্রহ করে লগইন করতে এই তথ্য ব্যবহার করুন:</p>
-          <p>ইউজারনেম: <strong>admin</strong></p>
-          <p>পাসওয়ার্ড: <strong>password</strong></p>
+        <div className="text-center text-muted-foreground text-sm">
+          <p>লগইন তথ্য:</p>
+          <p>ইউজারনেম: <strong>admin</strong> | পাসওয়ার্ড: <strong>password</strong></p>
         </div>
         {error && <p className="text-sm text-center text-destructive">{error}</p>}
         <div className="space-y-4">
@@ -61,7 +69,7 @@ export default function LoginPage() {
         </div>
         <button
           onClick={handleLogin}
-          className="w-full px-4 py-2 text-white rounded-md bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ring"
+          className="w-full px-4 py-2 text-white rounded-md bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ring transition-colors"
         >
           লগইন
         </button>

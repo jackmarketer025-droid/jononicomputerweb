@@ -3,63 +3,29 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * FIRESTORE SECURITY RULES
-     * Allows public read access to showcase data (team, projects).
-     * Restricts writes to authenticated admins.
-     * Orders and payments are protected by ownership.
+     * FIRESTORE SECURITY RULES (PROTOTYPE MODE)
+     * প্রোটোটাইপ ডেভেলপমেন্টের সুবিধার জন্য team, projects এবং orders কালেকশনে
+     * পাবলিকলি পড়া এবং লেখার অনুমতি দেওয়া হয়েছে। 
      */
 
-    // --- HELPER FUNCTIONS ---
-
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    function isOwner(userId) {
-      return request.auth.uid == userId;
-    }
-
-    function isAdmin() {
-      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
-    }
-
-    // --- COLLECTION RULES ---
-
-    // Team members are publicly viewable, but only admins can edit.
     match /team/{memberId} {
-      allow read: if true;
-      allow write: if isAdmin();
+      allow read, write: if true;
     }
 
-    // Projects are publicly viewable, but only admins can edit.
     match /projects/{projectId} {
-      allow read: if true;
-      allow write: if isAdmin();
+      allow read, write: if true;
     }
 
-    // Orders: Owners can read/create their own. Admins have full access.
     match /orders/{orderId} {
-      allow get: if isSignedIn() && (isOwner(resource.data.ownerUid) || isAdmin());
-      allow list: if isSignedIn() && (isAdmin() || (request.query.limit <= 100 && resource.data.ownerUid == request.auth.uid));
-      allow create: if isSignedIn(); 
-      allow update, delete: if isAdmin();
+      allow read, write: if true;
     }
 
-    // Payments: Owners can read/create their own. Admins have full access.
-    match /payments/{paymentId} {
-      allow get: if isSignedIn() && (isOwner(resource.data.ownerUid) || isAdmin());
-      allow list: if isSignedIn() && (isAdmin() || (request.query.limit <= 100 && resource.data.ownerUid == request.auth.uid));
-      allow create: if isSignedIn();
-      allow update, delete: if isAdmin();
-    }
-
-    // Admin roles collection
     match /roles_admin/{adminUid} {
-      allow read: if isSignedIn();
-      allow write: if false; // Managed via Console or Admin SDK
+      allow read: if true;
+      allow write: if false;
     }
 
-    // Global deny
+    // অন্য সব কিছু ব্লক রাখা হয়েছে নিরাপত্তার জন্য
     match /{path=**} {
       allow read, write: if false;
     }
