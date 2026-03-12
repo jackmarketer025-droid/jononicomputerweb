@@ -1,9 +1,9 @@
-
 import { Navbar } from "@/components/Navbar"
 import { Hero } from "@/components/Hero"
 import { FeaturesSection } from "@/components/FeaturesSection"
 import { ServicesGrid } from "@/components/ServicesGrid"
 import { WorkShowcase } from "@/components/WorkShowcase"
+import { PricingSection } from "@/components/PricingSection"
 import { ContactSection } from "@/components/ContactSection"
 import { Footer } from "@/components/Footer"
 import { TestimonialsSection } from "@/components/TestimonialsSection"
@@ -28,6 +28,9 @@ export default function Home() {
         <WorkShowcase />
 
         <ServicesGrid />
+
+        {/* Marketing Packages Section */}
+        <PricingSection />
         
         {/* About & Testimonials Section */}
         <section id="about" className="py-16 md:py-24 bg-background relative overflow-hidden border-t border-white/5">
@@ -67,7 +70,7 @@ export default function Home() {
           
           {/* Visual Elements */}
           <div className="absolute top-1/2 left-0 w-48 md:w-64 h-48 md:h-64 bg-primary/10 blur-[80px] md:blur-[100px] rounded-full -translate-x-1/2" />
-          <div className="absolute bottom-0 right-0 w-64 md:w-96 h-64 md:h-96 bg-accent/10 blur-[80px] md:blur-[120px] rounded-full translate-x-1/3" />
+          <div className="absolute bottom-0 right-0 w-64 md:w-96 h-64 md:h-96 bg-accent/10 blur-[80px] md:blur-[120px] rounded-full translate-x/3" />
         </section>
 
         <TeamSection />
