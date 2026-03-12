@@ -6,18 +6,36 @@ import {
   Smartphone, 
   Printer, 
   Scale, 
-  ArrowUpRight 
+  ArrowUpRight,
+  TrendingUp,
+  Palette
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 
 const services = [
   {
-    category: "Digital & IT Solutions",
-    description: "Modern web development and digital marketing strategies to grow your business.",
+    category: "Web & UI/UX Development",
+    description: "Modern web development and user interface design to build a strong digital presence.",
     icon: <Code2 className="w-6 h-6 md:w-8 md:h-8 text-accent" />,
-    items: ["Web Development", "Digital Marketing", "Graphics Design", "UI/UX Design"],
+    items: ["Custom Websites", "E-commerce Solutions", "UI/UX Design", "Web Maintenance"],
     featured: true,
-    className: "md:col-span-2 md:row-span-2",
+    className: "md:col-span-1 md:row-span-1",
+  },
+  {
+    category: "Digital Marketing",
+    description: "Strategic marketing to increase your brand's reach and engagement online.",
+    icon: <TrendingUp className="w-6 h-6 md:w-8 md:h-8 text-primary" />,
+    items: ["Social Media Ads", "SEO Optimization", "Content Marketing", "Email Campaigns"],
+    featured: false,
+    className: "md:col-span-1 md:row-span-1",
+  },
+  {
+    category: "Graphics Design",
+    description: "Creative visual concepts that bring your brand's identity to life.",
+    icon: <Palette className="w-6 h-6 md:w-8 md:h-8 text-white" />,
+    items: ["Logo Design", "Brand Identity", "Marketing Materials", "Vector Art"],
+    featured: false,
+    className: "md:col-span-1 md:row-span-1",
   },
   {
     category: "Legal & Educational Hub",
@@ -33,7 +51,7 @@ const services = [
     icon: <Printer className="w-6 h-6 md:w-8 md:h-8 text-white" />,
     items: ["Digital Printing", "NID/Passport", "E-Return Filing", "Lamination"],
     featured: false,
-    className: "md:col-span-1 md:row-span-2",
+    className: "md:col-span-1 md:row-span-1",
   },
   {
     category: "Hardware Solutions",
@@ -66,7 +84,7 @@ export function ServicesGrid() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {services.map((service, index) => (
             <motion.div
               key={service.category}
@@ -95,7 +113,7 @@ export function ServicesGrid() {
                 </p>
               </div>
 
-              <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-2 md:gap-3 mt-auto">
+              <ul className="grid grid-cols-1 gap-2 md:gap-3 mt-auto">
                 {service.items.map((item) => (
                   <li key={item} className="flex items-center gap-3 text-xs md:text-sm font-medium">
                     <div className="shrink-0 w-1.5 h-1.5 rounded-full bg-accent" />
