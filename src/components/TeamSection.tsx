@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState } from "react"
@@ -10,50 +9,50 @@ import { cn } from "@/lib/utils"
 const teamMembers = [
   {
     id: 1,
-    name: "ARKO",
-    shortTitle: "Graphic Designer",
+    name: "ANTOR",
+    shortTitle: "Owner & Dev",
     image: PlaceHolderImages.find((img) => img.id === "user1")?.imageUrl,
-    fullName: "Arko Debnath Turjo",
-    fullTitle: "Senior Creative Designer",
-    footerText: "--NEOHCODE.CO--",
+    fullName: "Antor Ray",
+    fullTitle: "Owner & Lead Developer",
+    footerText: "-- JONONI COMPUTER --",
     color: "bg-green-500",
   },
   {
     id: 2,
-    name: "REDOWAN",
-    shortTitle: "Graphic Designer",
+    name: "LIMON",
+    shortTitle: "Dev",
     image: PlaceHolderImages.find((img) => img.id === "user2")?.imageUrl,
-    fullName: "Redowan",
-    fullTitle: "Graphic & Motion Designer",
-    footerText: "--NEOHCODE.CO--",
-    color: "bg-green-500",
+    fullName: "Limon",
+    fullTitle: "Frontend Developer",
+    footerText: "-- JONONI COMPUTER --",
+    color: "bg-blue-500",
   },
   {
     id: 3,
-    name: "ABDULLAH",
-    shortTitle: "Graphic Designer",
+    name: "SAMIM",
+    shortTitle: "Dev",
     image: PlaceHolderImages.find((img) => img.id === "user3")?.imageUrl,
-    fullName: "Abdullah",
-    fullTitle: "Creative Designer",
-    footerText: "--NEOHCODE.CO--",
-    color: "bg-green-500",
+    fullName: "Samim",
+    fullTitle: "Technical Support",
+    footerText: "-- JONONI COMPUTER --",
+    color: "bg-purple-500",
   },
 ]
 
 export function TeamSection() {
-  const [activeMember, setActiveMember] = useState(2) // Redowan as default active
+  const [activeMember, setActiveMember] = useState(1) // Antor as default active
 
   return (
-    <section className="py-24 bg-background overflow-hidden">
+    <section className="py-24 bg-background overflow-hidden border-t border-white/5">
       <div className="container mx-auto px-4">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-20">
           <motion.p 
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             className="text-accent text-[10px] font-bold uppercase tracking-[0.3em] mb-4"
           >
-            Our Creative Team
+            Experts Behind the Hub
           </motion.p>
           <motion.h2 
             initial={{ opacity: 0, y: 10 }}
@@ -61,7 +60,7 @@ export function TeamSection() {
             transition={{ delay: 0.1 }}
             className="text-4xl md:text-5xl font-bold mb-4"
           >
-            Meet The Minds
+            Meet Our <span className="text-accent">Team</span>
           </motion.h2>
           <motion.div 
             initial={{ width: 0 }}
@@ -71,7 +70,7 @@ export function TeamSection() {
         </div>
 
         {/* Team Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto items-center">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-6xl mx-auto items-center">
           {teamMembers.map((member) => (
             <motion.div
               key={member.id}
@@ -86,12 +85,12 @@ export function TeamSection() {
               )}
             >
               {/* Member Card */}
-              <div className="bg-[#1a233a] rounded-[2.5rem] p-8 pt-16 text-center shadow-2xl border border-white/5 relative">
+              <div className="bg-[#1a233a] rounded-[2.5rem] p-8 pt-20 text-center shadow-2xl border border-white/5 relative">
                 {/* Profile Image - Overlapping Top */}
-                <div className="absolute -top-12 left-1/2 -translate-x-1/2">
+                <div className="absolute -top-14 left-1/2 -translate-x-1/2">
                   <div className="relative w-32 h-32 md:w-40 md:h-40">
-                    <div className="absolute inset-0 rounded-full border-4 border-accent/20 animate-pulse" />
-                    <div className="absolute inset-2 rounded-full overflow-hidden bg-slate-800">
+                    <div className="absolute inset-0 rounded-full border-4 border-accent/20 group-hover:border-accent/40 transition-colors animate-pulse" />
+                    <div className="absolute inset-2 rounded-full overflow-hidden bg-slate-800 border-4 border-[#1a233a]">
                       <Image
                         src={member.image || "/placeholder.jpg"}
                         alt={member.name}
@@ -100,14 +99,14 @@ export function TeamSection() {
                       />
                     </div>
                     {/* Badge */}
-                    <div className="absolute top-2 right-0 bg-primary text-primary-foreground text-[8px] font-bold px-2 py-1 rounded-full shadow-lg">
-                      Noon Code
+                    <div className="absolute bottom-2 right-0 bg-accent text-accent-foreground text-[8px] font-black px-3 py-1 rounded-full shadow-lg uppercase tracking-tighter">
+                      Staff
                     </div>
                   </div>
                 </div>
 
                 {/* Content */}
-                <div className="mt-8 space-y-4">
+                <div className="mt-6 space-y-4">
                   <AnimatePresence mode="wait">
                     {activeMember === member.id ? (
                       <motion.div
@@ -115,12 +114,12 @@ export function TeamSection() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
-                        className="space-y-2"
+                        className="flex flex-col items-center justify-center space-y-2"
                       >
-                        <h4 className="text-2xl font-bold tracking-tight">{member.fullName}</h4>
-                        <div className="flex items-center justify-center gap-2">
+                        <h4 className="text-2xl md:text-3xl font-bold tracking-tight text-white">{member.fullName}</h4>
+                        <div className="flex items-center gap-2">
                           <span className={cn("w-2 h-2 rounded-full animate-pulse", member.color)} />
-                          <p className="text-primary text-sm font-semibold">{member.fullTitle}</p>
+                          <p className="text-accent text-sm font-bold uppercase tracking-widest">{member.fullTitle}</p>
                         </div>
                       </motion.div>
                     ) : (
@@ -129,10 +128,10 @@ export function TeamSection() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
-                        className="space-y-1"
+                        className="flex flex-col items-center justify-center space-y-1"
                       >
-                        <h4 className="text-xl font-bold">{member.name}</h4>
-                        <p className="text-muted-foreground text-sm">{member.shortTitle}</p>
+                        <h4 className="text-xl font-bold text-white/80">{member.name}</h4>
+                        <p className="text-muted-foreground text-sm font-medium">{member.shortTitle}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>
