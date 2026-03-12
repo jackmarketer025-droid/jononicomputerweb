@@ -2,15 +2,17 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { 
-  Code2, 
-  Smartphone, 
-  Printer, 
-  Scale, 
+import {
+  Code2,
+  Smartphone,
+  Printer,
+  Scale,
   ArrowUpRight,
   TrendingUp,
   Palette,
-  ClipboardList
+  ClipboardList,
+  FileCheck,
+  ShieldCheck
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 
@@ -48,9 +50,17 @@ const services = [
     className: "md:col-span-1 md:row-span-1",
   },
   {
+    category: "Tax & Licensing Solutions",
+    description: "Professional tax filing and business licensing consultancy services.",
+    icon: <FileCheck className="w-6 h-6 md:w-8 md:h-8 text-primary" />,
+    items: ["E-Return (Zero Return)", "TIN & BIN Certificate", "IRC/ERC (Export/Import)", "Trade & Fire License"],
+    featured: true,
+    className: "md:col-span-1 md:row-span-1",
+  },
+  {
     category: "Legal & Educational Hub",
     description: "Professional legal composing and educational assistance services.",
-    icon: <Scale className="w-6 h-6 md:w-8 md:h-8 text-primary" />,
+    icon: <Scale className="w-6 h-6 md:w-8 md:h-8 text-white" />,
     items: ["Land Deeds", "Legal Composing", "Bengali/English Typing", "Document Drafts"],
     featured: false,
     className: "md:col-span-1 md:row-span-1",
@@ -58,7 +68,7 @@ const services = [
   {
     category: "Printing & Govt Services",
     description: "High-quality digital printing and government document processing.",
-    icon: <Printer className="w-6 h-6 md:w-8 md:h-8 text-white" />,
+    icon: <Printer className="w-6 h-6 md:w-8 md:h-8 text-accent/80" />,
     items: ["Digital Printing", "NID/Passport", "E-Return Filing", "Lamination"],
     featured: false,
     className: "md:col-span-1 md:row-span-1",
@@ -66,7 +76,7 @@ const services = [
   {
     category: "Hardware Solutions",
     description: "Reliable computer repair and hardware maintenance.",
-    icon: <Smartphone className="w-6 h-6 md:w-8 md:h-8 text-accent/80" />,
+    icon: <Smartphone className="w-6 h-6 md:w-8 md:h-8 text-primary/80" />,
     items: ["PC Repair", "Software Install", "Networking", "Security Setup"],
     featured: false,
     className: "md:col-span-1 md:row-span-1",
