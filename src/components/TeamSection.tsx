@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion } from "framer-motion"
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { cn } from "@/lib/utils"
@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils"
 const teamMembers = [
   {
     id: 1,
-    name: "ANTOR",
     fullName: "Antor Ray",
     title: "Owner & Dev",
     company: "Jononi Computer",
@@ -18,8 +17,7 @@ const teamMembers = [
   },
   {
     id: 2,
-    name: "LIMON",
-    fullName: "Limon",
+    fullName: "LIMON SHAH",
     title: "Dev",
     company: "Jononi Computer",
     image: PlaceHolderImages.find((img) => img.id === "user2")?.imageUrl,
@@ -27,8 +25,7 @@ const teamMembers = [
   },
   {
     id: 3,
-    name: "SAMIM",
-    fullName: "Samim",
+    fullName: "SAMIM SHAH",
     title: "Dev",
     company: "Jononi Computer",
     image: PlaceHolderImages.find((img) => img.id === "user3")?.imageUrl,
@@ -37,8 +34,6 @@ const teamMembers = [
 ]
 
 export function TeamSection() {
-  const [hoveredMember, setHoveredMember] = useState<number | null>(null)
-
   return (
     <section className="py-20 md:py-32 bg-background overflow-hidden border-t border-white/5">
       <div className="container mx-auto px-4">
@@ -66,7 +61,7 @@ export function TeamSection() {
           />
         </div>
 
-        {/* Team Grid */}
+        {/* Team Grid - 3 Columns on Large Screens */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-24 gap-x-8 max-w-6xl mx-auto">
           {teamMembers.map((member, index) => (
             <motion.div
@@ -75,12 +70,14 @@ export function TeamSection() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
               viewport={{ once: true }}
-              onMouseEnter={() => setHoveredMember(member.id)}
-              onMouseLeave={() => setHoveredMember(null)}
+              whileHover={{ 
+                scale: 1.05,
+                transition: { type: "spring", stiffness: 400, damping: 10 }
+              }}
               className="relative group cursor-pointer"
             >
               {/* Member Card */}
-              <div className="bg-[#1a233a]/60 backdrop-blur-sm rounded-[2.5rem] p-8 pt-24 text-center border border-white/5 hover:border-accent/30 transition-all duration-500 shadow-xl group-hover:shadow-accent/10">
+              <div className="bg-[#1a233a]/60 backdrop-blur-sm rounded-[2.5rem] p-8 pt-24 text-center border border-white/5 group-hover:border-accent/30 transition-all duration-500 shadow-xl group-hover:shadow-accent/10 h-full flex flex-col justify-center">
                 
                 {/* Profile Image Container */}
                 <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-32 h-32 md:w-36 md:h-36">
@@ -100,7 +97,7 @@ export function TeamSection() {
                 </div>
 
                 {/* Content */}
-                <div className="space-y-3">
+                <div className="space-y-4">
                   <h4 className="text-2xl md:text-3xl font-bold tracking-tight text-white">
                     {member.fullName}
                   </h4>
