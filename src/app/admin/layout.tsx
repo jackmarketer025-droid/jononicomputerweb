@@ -1,4 +1,3 @@
-
 "use client";
 import { useEffect } from 'react';
 import Link from 'next/link';
@@ -19,7 +18,7 @@ export default function AdminLayout({
   const auth = useAuth();
 
   useEffect(() => {
-    // যদি লোডিং শেষ হয় এবং ইউজার লগইন না থাকে, তবে লগইন পেজে পাঠিয়ে দাও
+    // নিরাপত্তা নিশ্চিত করতে: যদি ইউজার লগইন না থাকে এবং লগইন পেজে না থাকে, তবে রিডাইরেক্ট করো
     if (!isUserLoading && !user && pathname !== '/admin/login') {
       router.push('/admin/login');
     }
@@ -32,12 +31,12 @@ export default function AdminLayout({
     }
   };
 
-  // লগইন পেজের জন্য আলাদা লেআউট (গার্ড ছাড়াই)
+  // লগইন পেজের জন্য আলাদা ভিউ
   if (pathname === '/admin/login') {
     return <>{children}</>;
   }
 
-  // অথেন্টিকেশন চেক করার সময় লোডিং স্ক্রিন
+  // লোডিং অবস্থায় স্পিনার দেখানো
   if (isUserLoading) {
     return (
       <div className="flex flex-col items-center justify-center h-screen bg-background">
@@ -47,7 +46,7 @@ export default function AdminLayout({
     );
   }
 
-  // যদি ইউজার লগইন না থাকে, তবে কিছু দেখাবে না (রিডাইরেক্ট হওয়া পর্যন্ত)
+  // যদি ইউজার লগইন না থাকে, তবে কন্টেন্ট দেখাবে না
   if (!user) return null;
 
   const navItems = [
@@ -58,8 +57,9 @@ export default function AdminLayout({
   ];
 
   return (
-    <div className="flex h-screen bg-background text-foreground">
-      <aside className="w-64 bg-card border-r flex flex-col">
+    <div className="flex h-screen bg-background text-foreground font-body">
+      {/* Sidebar */}
+      <aside className="w-64 bg-card border-r border-white/5 flex flex-col">
         <div className="p-6">
           <h1 className="text-xl font-bold tracking-tighter flex items-center gap-2">
             <span className="text-accent">JONONI</span> ADMIN
@@ -72,7 +72,7 @@ export default function AdminLayout({
               key={item.href}
               href={item.href}
               className={cn(
-                "flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium",
+                "flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium text-sm",
                 pathname === item.href 
                   ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20" 
                   : "hover:bg-white/5 text-muted-foreground hover:text-white"
@@ -84,10 +84,10 @@ export default function AdminLayout({
           ))}
         </nav>
 
-        <div className="p-4 border-t">
+        <div className="p-4 border-t border-white/5">
           <button 
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-destructive hover:bg-destructive/10 transition-colors"
+            className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-destructive hover:bg-destructive/10 transition-colors text-sm font-bold"
           >
             <LogOut className="w-5 h-5" />
             লগআউট
@@ -95,6 +95,7 @@ export default function AdminLayout({
         </div>
       </aside>
 
+      {/* Content Area */}
       <main className="flex-1 overflow-y-auto bg-slate-950/20">
         <div className="p-8 max-w-7xl mx-auto">
           {children}
