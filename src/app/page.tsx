@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar"
 import { Hero } from "@/components/Hero"
+import { FeaturesSection } from "@/components/FeaturesSection"
 import { ServicesGrid } from "@/components/ServicesGrid"
 import { ContactSection } from "@/components/ContactSection"
 import { Footer } from "@/components/Footer"
@@ -15,6 +16,10 @@ export default function Home() {
       
       <main>
         <Hero />
+        
+        {/* Features Section - Added as per request */}
+        <FeaturesSection />
+
         <ServicesGrid />
         
         {/* About/Business Identity Section Overlay */}
