@@ -1,9 +1,12 @@
 
 "use client";
+import { useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { LayoutDashboard, ShoppingCart, Users, Image as ImageIcon, LogOut } from 'lucide-react';
+import { LayoutDashboard, ShoppingCart, Users, Image as ImageIcon, LogOut, Loader2 } from 'lucide-react';
+import { useUser, useAuth } from '@/firebase';
+import { signOut } from 'firebase/auth';
 
 export default function AdminLayout({
   children,
@@ -11,6 +14,41 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+
+  useEffect(() => {
+    // যদি লোডিং শেষ হয় এবং ইউজার লগইন না থাকে, তবে লগইন পেজে পাঠিয়ে দাও
+    if (!isUserLoading && !user && pathname !== '/admin/login') {
+      router.push('/admin/login');
+    }
+  }, [user, isUserLoading, pathname, router]);
+
+  const handleLogout = async () => {
+    if (auth) {
+      await signOut(auth);
+      router.push('/admin/login');
+    }
+  };
+
+  // লগইন পেজের জন্য আলাদা লেআউট (গার্ড ছাড়াই)
+  if (pathname === '/admin/login') {
+    return <>{children}</>;
+  }
+
+  // অথেন্টিকেশন চেক করার সময় লোডিং স্ক্রিন
+  if (isUserLoading) {
+    return (
+      <div className="flex flex-col items-center justify-center h-screen bg-background">
+        <Loader2 className="w-10 h-10 animate-spin text-accent mb-4" />
+        <p className="text-muted-foreground animate-pulse">নিরাপত্তা যাচাই করা হচ্ছে...</p>
+      </div>
+    );
+  }
+
+  // যদি ইউজার লগইন না থাকে, তবে কিছু দেখাবে না (রিডাইরেক্ট হওয়া পর্যন্ত)
+  if (!user) return null;
 
   const navItems = [
     { label: 'ড্যাশবোর্ড', href: '/admin/dashboard', icon: LayoutDashboard },
@@ -47,10 +85,13 @@ export default function AdminLayout({
         </nav>
 
         <div className="p-4 border-t">
-          <Link href="/" className="flex items-center gap-3 px-4 py-3 rounded-xl text-destructive hover:bg-destructive/10 transition-colors">
+          <button 
+            onClick={handleLogout}
+            className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-destructive hover:bg-destructive/10 transition-colors"
+          >
             <LogOut className="w-5 h-5" />
             লগআউট
-          </Link>
+          </button>
         </div>
       </aside>
 
